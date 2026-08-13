@@ -1,0 +1,198 @@
+{
+  "name": "vscode-quick-action-tools",
+  "displayName": "Quick Action Tools for VSCode",
+  "description": "Quick access to everyday VS Code actions from the Status Bar, Explorer, and Editor Toolbar.",
+  "icon": "images/icon.png",
+  "version": "1.0.0",
+  "publisher": "littcode",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/littcode/QuickActionTools.git"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "vscode",
+    "productivity",
+    "quick action",
+    "quick actions",
+    "status bar",
+    "workspace",
+    "open recent",
+    "git changes",
+    "source control",
+    "terminal",
+    "panel",
+    "explorer",
+    "editor layout",
+    "codex"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": true,
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "quickActionTools.openRecent",
+        "title": "Open Recent",
+        "category": "Quick Action Tools",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "quickActionTools.openGitChanges",
+        "title": "Open Git Changes",
+        "category": "Quick Action Tools",
+        "icon": "$(diff-multiple)"
+      },
+      {
+        "command": "quickActionTools.toggleTerminal",
+        "title": "Toggle Terminal",
+        "category": "Quick Action Tools",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "quickActionTools.maximizeEditor",
+        "title": "Maximize Editor",
+        "category": "Quick Action Tools",
+        "icon": "$(screen-full)",
+        "enablement": "sideBarVisible || auxiliaryBarVisible"
+      },
+      {
+        "command": "quickActionTools.restoreSideBars",
+        "title": "Restore Side Bars",
+        "category": "Quick Action Tools",
+        "icon": "$(screen-normal)",
+        "enablement": "!sideBarVisible && !auxiliaryBarVisible"
+      },
+      {
+        "command": "quickActionTools.addToCodexThread",
+        "title": "Add to Codex Thread",
+        "category": "Quick Action Tools"
+      }
+    ],
+    "viewsWelcome": [
+      {
+        "view": "workbench.explorer.emptyView",
+        "contents": "[Open Recent](command:quickActionTools.openRecent)\nOpen a recent folder or workspace.",
+        "when": "workbenchState == empty && config.quickActionTools.openRecent.showInExplorer"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "quickActionTools.maximizeEditor",
+          "when": "config.quickActionTools.editorLayout.showInEditorToolbar && (sideBarVisible || auxiliaryBarVisible)",
+          "group": "navigation@100"
+        },
+        {
+          "command": "quickActionTools.restoreSideBars",
+          "when": "config.quickActionTools.editorLayout.showInEditorToolbar && !sideBarVisible && !auxiliaryBarVisible",
+          "group": "navigation@100"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "quickActionTools.openRecent",
+          "when": "view == workbench.explorer.fileView && config.quickActionTools.openRecent.showInExplorer",
+          "group": "navigation@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "quickActionTools.addToCodexThread",
+          "when": "config.quickActionTools.addToCodexThread.showInExplorer && quickActionTools.codexAddToThreadAvailable && resourceScheme == file",
+          "group": "5_chat@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "quickActionTools.openRecent",
+          "when": "false"
+        },
+        {
+          "command": "quickActionTools.openGitChanges",
+          "when": "false"
+        },
+        {
+          "command": "quickActionTools.toggleTerminal",
+          "when": "false"
+        },
+        {
+          "command": "quickActionTools.addToCodexThread",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Quick Action Tools",
+      "type": "object",
+      "properties": {
+        "quickActionTools.openRecent.showInStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "Show the current folder or workspace in the Status Bar."
+        },
+        "quickActionTools.openRecent.showInExplorer": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "Show Open Recent in Explorer."
+        },
+        "quickActionTools.addToCodexThread.showInExplorer": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "Show Add to Codex Thread in the Explorer context menu."
+        },
+        "quickActionTools.openGitChanges.showInStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "Show the Git Changes button in the Status Bar when a Git repository is available."
+        },
+        "quickActionTools.toggleTerminal.showInStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "Show the Terminal and Toggle Panel buttons in the Status Bar."
+        },
+        "quickActionTools.editorLayout.showInEditorToolbar": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "Show the Editor Layout control in the Editor Toolbar."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "prepackage": "node -e \"require('fs').mkdirSync('dist', { recursive: true })\"",
+    "package": "vsce package --out dist",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/vscode": "^1.100.0",
+    "@vscode/vsce": "^3.9.2",
+    "typescript": "^5.8.3"
+  }
+}
