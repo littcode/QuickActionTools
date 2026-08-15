@@ -32,13 +32,13 @@ The following command IDs can be used in custom keyboard shortcuts:
 | `quickActionTools.openRecent.showInStatusBar` | `true` | Show the current folder or workspace in the Status Bar. |
 | `quickActionTools.openRecent.showInExplorer` | `true` | Show Open Recent in Explorer. |
 | `quickActionTools.openGitChanges.showInStatusBar` | `true` | Show Changes in the Status Bar when a Git repository is available. |
-| `quickActionTools.toggleTerminal.showInStatusBar` | `true` | Show the Terminal and Panel controls in the Status Bar. |
+| `quickActionTools.toggleTerminal.showInStatusBar` | `true` | Show the Terminal, Panel, and Auxiliary Bar controls in the Status Bar. |
 | `quickActionTools.editorLayout.showInEditorToolbar` | `true` | Show the editor layout control in the Editor Toolbar. |
 | `quickActionTools.addToCodexThread.showInExplorer` | `true` | Show Add to Codex Thread in the Explorer context menu. |
 
 ## Requirements
 
-- Visual Studio Code 1.100.0 or later.
+- Visual Studio Code 1.102.0 or later.
 - **Add to Codex Thread** requires the enabled OpenAI Codex extension (`openai.chatgpt`).
 
 ## License

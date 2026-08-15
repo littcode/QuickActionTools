@@ -2,6 +2,11 @@
 
 All notable changes to Quick Action Tools will be documented in this file.
 
+## 1.0.1
+
+- Add an Auxiliary Bar maximize and restore control to the Status Bar.
+- Require Visual Studio Code 1.102.0 or later for Auxiliary Bar maximization.
+
 ## 1.0.0
 
 Initial release.

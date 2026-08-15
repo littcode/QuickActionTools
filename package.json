@@ -3,7 +3,7 @@
   "displayName": "Quick Action Tools for VSCode",
   "description": "Quick access to everyday VS Code actions from the Status Bar, Explorer, and Editor Toolbar.",
   "icon": "images/icon.png",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "littcode",
   "license": "MIT",
   "repository": {
@@ -11,7 +11,7 @@
     "url": "https://github.com/littcode/QuickActionTools.git"
   },
   "engines": {
-    "vscode": "^1.100.0"
+    "vscode": "^1.102.0"
   },
   "categories": [
     "Other"
@@ -171,7 +171,7 @@
           "type": "boolean",
           "default": true,
           "scope": "window",
-          "description": "Show the Terminal and Toggle Panel buttons in the Status Bar."
+          "description": "Show the Terminal, Panel, and Auxiliary Bar controls in the Status Bar."
         },
         "quickActionTools.editorLayout.showInEditorToolbar": {
           "type": "boolean",
@@ -191,7 +191,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.15.0",
-    "@types/vscode": "^1.100.0",
+    "@types/vscode": "^1.102.0",
     "@vscode/vsce": "^3.9.2",
     "typescript": "^5.8.3"
   }
