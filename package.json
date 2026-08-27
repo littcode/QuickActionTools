@@ -3,7 +3,7 @@
   "displayName": "Quick Action Tools for VSCode",
   "description": "Quick access to everyday VS Code actions from the Status Bar, Explorer, and Editor Toolbar.",
   "icon": "images/icon.png",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "publisher": "littcode",
   "license": "MIT",
   "repository": {

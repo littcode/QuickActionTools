@@ -2,6 +2,10 @@
 
 All notable changes to Quick Action Tools will be documented in this file.
 
+## 1.0.3
+
+- Update the extension icon.
+
 ## 1.0.2
 
 - Restore support for Visual Studio Code 1.100.0 and later.
