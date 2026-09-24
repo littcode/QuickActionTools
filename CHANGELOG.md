@@ -2,6 +2,10 @@
 
 All notable changes to Quick Action Tools will be documented in this file.
 
+## 1.0.4
+
+- Show distinct Add File and Add Folder to Codex Thread actions in the Explorer context menu.
+
 ## 1.0.3
 
 - Update the extension icon.

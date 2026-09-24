@@ -2,6 +2,8 @@ import * as vscode from 'vscode';
 
 export const ADD_TO_CODEX_THREAD_COMMAND =
   'quickActionTools.addToCodexThread';
+const ADD_FOLDER_TO_CODEX_THREAD_COMMAND =
+  'quickActionTools.addFolderToCodexThread';
 
 const CODEX_EXTENSION_ID = 'openai.chatgpt';
 const CODEX_ADD_FILE_COMMAND = 'chatgpt.addFileToThread';
@@ -114,10 +116,15 @@ export function registerAddToCodexThread(
     (resourceUri?: vscode.Uri) =>
       addToCodexThread(resourceUri, defaultDependencies),
   );
+  const folderCommand = vscode.commands.registerCommand(
+    ADD_FOLDER_TO_CODEX_THREAD_COMMAND,
+    (resourceUri?: vscode.Uri) =>
+      addToCodexThread(resourceUri, defaultDependencies),
+  );
   const extensionListener = vscode.extensions.onDidChange(() => {
     void updateCodexAvailability(defaultDependencies);
   });
 
-  context.subscriptions.push(command, extensionListener);
+  context.subscriptions.push(command, folderCommand, extensionListener);
   void updateCodexAvailability(defaultDependencies);
 }

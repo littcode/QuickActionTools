@@ -3,7 +3,7 @@
   "displayName": "Quick Action Tools for VSCode",
   "description": "Quick access to everyday VS Code actions from the Status Bar, Explorer, and Editor Toolbar.",
   "icon": "images/icon.png",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "publisher": "littcode",
   "license": "MIT",
   "repository": {
@@ -82,7 +82,12 @@
       },
       {
         "command": "quickActionTools.addToCodexThread",
-        "title": "Add to Codex Thread",
+        "title": "Add File to Codex Thread",
+        "category": "Quick Action Tools"
+      },
+      {
+        "command": "quickActionTools.addFolderToCodexThread",
+        "title": "Add Folder to Codex Thread",
         "category": "Quick Action Tools"
       }
     ],
@@ -116,8 +121,13 @@
       "explorer/context": [
         {
           "command": "quickActionTools.addToCodexThread",
-          "when": "config.quickActionTools.addToCodexThread.showInExplorer && quickActionTools.codexAddToThreadAvailable && resourceScheme == file",
-          "group": "5_chat@2"
+          "when": "config.quickActionTools.addToCodexThread.showInExplorer && quickActionTools.codexAddToThreadAvailable && resourceScheme == file && !explorerResourceIsFolder",
+          "group": "5_chat@0"
+        },
+        {
+          "command": "quickActionTools.addFolderToCodexThread",
+          "when": "config.quickActionTools.addToCodexThread.showInExplorer && quickActionTools.codexAddToThreadAvailable && resourceScheme == file && explorerResourceIsFolder",
+          "group": "5_chat@0"
         }
       ],
       "commandPalette": [
@@ -135,6 +145,10 @@
         },
         {
           "command": "quickActionTools.addToCodexThread",
+          "when": "false"
+        },
+        {
+          "command": "quickActionTools.addFolderToCodexThread",
           "when": "false"
         }
       ]
